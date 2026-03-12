@@ -1,24 +1,31 @@
-import { useState } from "react";
-import "./App.css";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import './i18n';
+import './index.css';
+
+import Layout from './components/Layout';
+import Home from './pages/Home';
+import Hospitals from './pages/Hospitals';
+import Doctors from './pages/Doctors';
+import Guide from './pages/Guide';
+import Process from './pages/Process';
+import Costs from './pages/Costs';
+import Contact from './pages/Contact';
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
-    <div className="App">
-      <h1>China Mediguide</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="hospitals" element={<Hospitals />} />
+          <Route path="doctors" element={<Doctors />} />
+          <Route path="guide" element={<Guide />} />
+          <Route path="process" element={<Process />} />
+          <Route path="costs" element={<Costs />} />
+          <Route path="contact" element={<Contact />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
