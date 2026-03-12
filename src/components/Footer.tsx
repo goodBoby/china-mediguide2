@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Stethoscope, Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { Stethoscope, Mail, Phone, MapPin, Clock, MessageSquare } from 'lucide-react';
+import WeChatShare from './WeChatShare';
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -92,11 +93,40 @@ const Footer = () => {
                 <MapPin className="h-4 w-4 text-medical-blue" />
                 <span>Shanghai, China</span>
               </li>
-              <li className="flex items-center space-x-2">
-                <Clock className="h-4 w-4 text-medical-blue" />
-                <span>{t('contact.info.hours')}: 24/7</span>
-              </li>
-            </ul>
+               <li className="flex items-center space-x-2">
+                 <Clock className="h-4 w-4 text-medical-blue" />
+                 <span>{t('contact.info.hours')}: 24/7</span>
+               </li>
+               <li className="flex items-center space-x-2">
+                 <MessageSquare className="h-4 w-4 text-medical-blue" />
+                 <div className="flex flex-col">
+                   <span className="text-gray-300">WeChat: {t('wechat.wechatId')}</span>
+                   <div className="flex space-x-2 mt-1">
+                     <button
+                       onClick={() => {
+                         navigator.clipboard.writeText(t('wechat.wechatId')).then(() => {
+                           alert(t('wechat.copied'));
+                         });
+                       }}
+                       className="text-xs px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded transition-colors"
+                     >
+                       {t('wechat.copy')}
+                     </button>
+                     <button
+                       onClick={() => window.location.href = t('wechat.wechatUrl')}
+                       className="text-xs px-2 py-1 bg-medical-blue hover:bg-blue-700 rounded transition-colors"
+                     >
+                       {t('wechat.openWechat')}
+                     </button>
+                   </div>
+                 </div>
+               </li>
+             </ul>
+             
+             {/* WeChat QR Code Section */}
+             <div className="mt-4 pt-4 border-t border-gray-800">
+               <WeChatShare compact={true} showTitle={false} />
+             </div>
           </div>
         </div>
 

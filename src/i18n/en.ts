@@ -178,5 +178,17 @@ export const en = {
       error: 'An error occurred',
       success: 'Success!',
     },
+    
+    // WeChat
+    wechat: {
+      title: 'WeChat Contact',
+      copy: 'Copy WeChat ID',
+      copied: 'Copied to clipboard',
+      scan: 'Scan QR code to add',
+      qrTitle: 'WeChat QR Code',
+      openWechat: 'Open WeChat',
+      wechatId: 'chinamediguide',
+      wechatUrl: 'weixin://dl/chat?wechatid=chinamediguide',
+    },
   },
 };

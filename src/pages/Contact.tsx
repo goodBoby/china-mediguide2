@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send, CheckCircle, MessageSquare } from 'lucide-react';
+import WeChatShare from '../components/WeChatShare';
 
 const Contact = () => {
   const { t } = useTranslation();
@@ -94,10 +95,22 @@ const Contact = () => {
                     <p className="text-gray-600">24/7 Emergency Support</p>
                     <p className="text-gray-600">Mon-Fri: 9:00 AM - 6:00 PM</p>
                   </div>
-                </div>
-              </div>
+                 </div>
 
-              {/* Map placeholder */}
+                 {/* WeChat Contact */}
+                 <div className="flex items-start space-x-4">
+                   <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                     <MessageSquare className="h-6 w-6 text-green-600" />
+                   </div>
+                   <div className="flex-1">
+                     <h3 className="font-semibold text-gray-900">WeChat</h3>
+                     <p className="text-gray-600 mb-3">Scan QR code or copy ID to add us on WeChat</p>
+                     <WeChatShare />
+                   </div>
+                 </div>
+               </div>
+
+               {/* Map placeholder */}
               <div className="mt-8 h-64 bg-gray-200 rounded-2xl flex items-center justify-center">
                 <div className="text-center text-gray-500">
                   <MapPin className="h-12 w-12 mx-auto mb-2" />

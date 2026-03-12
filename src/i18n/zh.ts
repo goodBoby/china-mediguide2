@@ -178,5 +178,17 @@ export const zh = {
       error: '发生错误',
       success: '成功！',
     },
+    
+    // WeChat
+    wechat: {
+      title: '微信联系',
+      copy: '复制微信号',
+      copied: '已复制到剪贴板',
+      scan: '扫描二维码添加',
+      qrTitle: '微信二维码',
+      openWechat: '打开微信',
+      wechatId: 'chinamediguide',
+      wechatUrl: 'weixin://dl/chat?wechatid=chinamediguide',
+    },
   },
 };
